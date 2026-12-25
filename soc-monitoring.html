@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SOC Monitoring & WAF Analysis — David Banjo</title>
+<meta name="description" content="Security operations monitoring and WAF incident analysis for a major telecom client — F5 BIG-IP ASM correlation reports, Palo Alto PA-5450 health checks, and attack classification."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<link rel="stylesheet" href="assets/writeup.css"/>
+<style>
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:13px;}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);color:var(--muted);}
+th{color:#fff;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;}
+td:first-child{color:#fff;}
+.stat-row{display:flex;gap:2rem;flex-wrap:wrap;margin:1.75rem 0;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;flex:1;min-width:140px;}
+.stat .n{font-size:28px;font-weight:700;color:#fff;}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#projects"><i class="ti ti-arrow-left"></i> Back to portfolio</a>
+  <div class="kicker"><i class="ti ti-device-desktop-analytics"></i> Security Operations & WAF Analysis</div>
+  <h1>SOC monitoring & WAF incident analysis for a telecom client</h1>
+  <p class="dek">Ongoing security operations work as a vendor analyst — monitoring F5 BIG-IP ASM web application firewall events, performing Palo Alto PA-5450 health checks, classifying attack traffic, and producing actionable incident reports for a major Nigerian telecom provider.</p>
+  <div class="meta">
+    <span><i class="ti ti-shield-check"></i> Vendor SOC Analyst</span>
+    <span><i class="ti ti-tools"></i> F5 BIG-IP ASM · Palo Alto PA-5450 · WAF Analysis</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="n">3</div><div class="l">Sites monitored</div></div>
+    <div class="stat"><div class="n">12+</div><div class="l">BIG-IP devices (health checks)</div></div>
+    <div class="stat"><div class="n">Daily</div><div class="l">Reporting cadence</div></div>
+  </div>
+
+  <div class="callout">
+    <p>This work is performed as part of my role at a managed security services vendor. Client names and site identifiers have been anonymized. Details reflect the nature and scope of the work without disclosing protected information.</p>
+  </div>
+
+  <h2>What I do</h2>
+  <p>As a vendor analyst, I provide security operations support for a major Nigerian telecom provider. The work has two main tracks: <strong>WAF incident analysis</strong> and <strong>infrastructure health monitoring</strong>.</p>
+
+  <h2>WAF incident analysis</h2>
+  <p>I analyze F5 BIG-IP ASM (Application Security Manager) correlation incident reports across three protected web properties. Each report involves:</p>
+  <ul>
+    <li><strong>Attack classification</strong> — categorizing detected events by attack type (SQL injection, XSS, path traversal, brute force, bot traffic, etc.) and mapping them to OWASP categories.</li>
+    <li><strong>Source IP analysis</strong> — identifying top attacking sources, geographic distribution, and whether IPs are known threat actors or compromised infrastructure.</li>
+    <li><strong>Trend identification</strong> — comparing current incident volumes against baselines to flag anomalies — sudden spikes in specific attack types or new attack vectors targeting the client's applications.</li>
+    <li><strong>Aggregated reporting</strong> — compiling findings into structured incident reports with breakdowns by site, attack type, and severity, delivered via OneDrive Excel for client review.</li>
+  </ul>
+
+  <h2>Infrastructure health monitoring</h2>
+  <p>Daily health checks across F5 BIG-IP LTM and DNS devices (12+ BIG-IP devices across 6 LTM and 9 DNS high-availability pairs) and Palo Alto PA-5450 firewalls, monitoring:</p>
+  <table>
+    <tr><th>Metric</th><th>Devices</th><th>Purpose</th></tr>
+    <tr><td>CPU utilization</td><td>BIG-IP LTM/DNS, PA-5450</td><td>Detect resource exhaustion or DDoS impact</td></tr>
+    <tr><td>Memory utilization</td><td>BIG-IP LTM/DNS, PA-5450</td><td>Identify memory leaks or capacity issues</td></tr>
+    <tr><td>Throughput</td><td>BIG-IP LTM</td><td>Monitor traffic load and identify anomalies</td></tr>
+    <tr><td>Management plane health</td><td>PA-5450</td><td>Ensure management-plane stability per device</td></tr>
+  </table>
+
+  <h2>Escalation & communication</h2>
+  <p>When monitoring reveals an anomaly — whether a WAF event spike, a device health metric crossing a threshold, or an unusual traffic pattern — I escalate to the client's internal security team with context and recommended actions. This involves clear, concise communication to bridge the gap between raw data and actionable intelligence.</p>
+
+  <h2>What this work teaches</h2>
+  <p>SOC monitoring is a different lens on security than penetration testing, but the two are deeply connected:</p>
+  <ul>
+    <li><strong>Attacker perspective meets defender data.</strong> Analyzing WAF logs of SQL injection attempts or XSS payloads means seeing real-world attack traffic — the same techniques I test for in penetration tests, but from the other side of the fence.</li>
+    <li><strong>Infrastructure context.</strong> Understanding how firewalls, load balancers, and WAFs interact in production gives me a richer understanding of what I'm testing against when I do a pentest. I know what the defenses look like from the inside.</li>
+    <li><strong>Reporting discipline.</strong> Producing daily reports that non-technical stakeholders can act on is a skill that directly transfers to pentest reporting — both require turning technical findings into business decisions.</li>
+  </ul>
+
+  <div class="tags">
+    <span class="tag">SOC Operations</span><span class="tag">F5 BIG-IP ASM</span><span class="tag">Palo Alto PA-5450</span>
+    <span class="tag">WAF Analysis</span><span class="tag">Incident Reporting</span><span class="tag">Threat Monitoring</span><span class="tag">Telecom Security</span>
+  </div>
+
+  <div class="cta-row">
+    <a href="index.html#projects" class="btn btn-secondary"><i class="ti ti-arrow-left"></i> Back to Projects</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VAPT Training Session — David Banjo</title>
+<meta name="description" content="A 60-minute VAPT training session delivered to network engineers and interns — covering pentesting fundamentals, OWASP methodology, and a live vulnerability demonstration."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<link rel="stylesheet" href="assets/writeup.css"/>
+<style>
+.stat-row{display:flex;gap:2rem;flex-wrap:wrap;margin:1.75rem 0;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;flex:1;min-width:140px;}
+.stat .n{font-size:28px;font-weight:700;color:#fff;}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+.agenda{list-style:none;padding:0;margin:1.5rem 0;}
+.agenda li{position:relative;padding:0.75rem 0 0.75rem 2rem;border-left:2px solid var(--border);}
+.agenda li::before{content:'';position:absolute;left:-5px;top:1rem;width:8px;height:8px;border-radius:50%;background:var(--blue);border:2px solid var(--bg0);}
+.agenda li strong{color:#fff;}
+.agenda li span{font-size:12px;color:var(--muted);display:block;margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#projects"><i class="ti ti-arrow-left"></i> Back to portfolio</a>
+  <div class="kicker"><i class="ti ti-presentation"></i> Knowledge Sharing</div>
+  <h1>Teaching VAPT to network engineers: a 60-minute crash course</h1>
+  <p class="dek">I designed and delivered a 60-minute presentation on Vulnerability Assessment and Penetration Testing (VAPT) for a mixed audience of network engineers and interns at my organization — bridging the gap between network operations and offensive security.</p>
+  <div class="meta">
+    <span><i class="ti ti-users"></i> Network engineers & interns</span>
+    <span><i class="ti ti-clock"></i> 60-minute session with live demo</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="n">60 min</div><div class="l">Session length</div></div>
+    <div class="stat"><div class="n">Live</div><div class="l">Vulnerability demonstration</div></div>
+    <div class="stat"><div class="n">Mixed</div><div class="l">Technical audience</div></div>
+  </div>
+
+  <h2>Why I did this</h2>
+  <p>Most of my colleagues are network engineers — they configure switches, troubleshoot routing, and manage firewalls. They understand infrastructure deeply, but many hadn't been exposed to offensive security concepts. At the same time, the company offers penetration testing as a service, and I wanted to help bridge the knowledge gap between what the network team builds and what a pentester tries to break.</p>
+  <p>The session was self-initiated — I proposed it to management as a way to improve security awareness across the team and help people understand what VAPT actually involves, beyond the buzzword.</p>
+
+  <h2>Session structure</h2>
+  <ul class="agenda">
+    <li><strong>What VAPT actually means</strong><span>Breaking down the difference between vulnerability assessment and penetration testing — two related but distinct activities that people often conflate. Assessment finds; testing proves.</span></li>
+    <li><strong>Pentesting vs hacking</strong><span>Addressing the elephant in the room: how is what pentesters do different from what attackers do? Authorization, scope, documentation, and intent.</span></li>
+    <li><strong>OWASP and methodology</strong><span>Introduction to OWASP Top 10 (Web and API) as a structured framework — not just a checklist, but a way of thinking about where applications break.</span></li>
+    <li><strong>Real-world walkthrough</strong><span>Walking through what an actual penetration test engagement looks like from start to finish: scoping, reconnaissance, testing, reporting, remediation.</span></li>
+    <li><strong>Live vulnerability demonstration</strong><span>A hands-on demonstration using a deliberately vulnerable application, showing how a vulnerability is discovered, confirmed, and exploited in a controlled environment — making the abstract concepts concrete.</span></li>
+    <li><strong>Q&A and discussion</strong><span>Open floor for questions, with a focus on how network engineers can think about security in their day-to-day configuration and troubleshooting work.</span></li>
+  </ul>
+
+  <h2>Design decisions</h2>
+  <p>The audience was technical but not security-focused, so I made deliberate choices about what to include and what to leave out:</p>
+  <ul>
+    <li><strong>No jargon without explanation.</strong> Every acronym and security term was introduced with a plain-language definition before being used. BOLA, BFLA, XSS — these mean nothing to someone who hasn't encountered them before.</li>
+    <li><strong>Live demo over slides.</strong> The most effective part of the session was the live demonstration. Showing a real vulnerability being exploited in real time communicates the impact in a way that a slide deck never can.</li>
+    <li><strong>Connect to their world.</strong> Network engineers deal with VLANs, firewalls, and access control lists. Framing penetration testing as "testing whether your controls actually work" resonated because it connected to something they already care about.</li>
+  </ul>
+
+  <h2>What it taught me</h2>
+  <p>Teaching forces you to understand things at a deeper level. Preparing to explain OWASP categories to non-security people meant I had to understand not just <em>what</em> each category was, but <em>why</em> it matters and <em>how</em> it connects to things the audience already knows. That exercise sharpened my own understanding and improved how I write about findings in pentest reports.</p>
+  <p>It also reinforced something I believe strongly: <strong>security is a team sport</strong>. The network engineers who configure the infrastructure are the first line of defense. Helping them understand what attackers look for makes the entire organization more secure — not just the applications I test.</p>
+
+  <div class="tags">
+    <span class="tag">Training</span><span class="tag">VAPT</span><span class="tag">OWASP</span>
+    <span class="tag">Live Demo</span><span class="tag">Knowledge Sharing</span><span class="tag">Presentation</span>
+  </div>
+
+  <div class="cta-row">
+    <a href="index.html#projects" class="btn btn-secondary"><i class="ti ti-arrow-left"></i> Back to Projects</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>F5 Health-Check Monitoring Dashboard — David Banjo</title>
+<meta name="description" content="A web application that automates daily F5 BIG-IP health checks — extracting CPU, memory, and throughput data from device screenshots into structured Excel reports."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<link rel="stylesheet" href="assets/writeup.css"/>
+<style>
+.stat-row{display:flex;gap:2rem;flex-wrap:wrap;margin:1.75rem 0;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;flex:1;min-width:140px;}
+.stat .n{font-size:28px;font-weight:700;color:#fff;}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#projects"><i class="ti ti-arrow-left"></i> Back to portfolio</a>
+  <div class="kicker"><i class="ti ti-chart-bar"></i> Security Automation</div>
+  <h1>Automating daily F5 health checks with OCR and web scraping</h1>
+  <p class="dek">I built a web application that turns daily F5 BIG-IP device health checks from a manual screenshot-and-type process into an automated pipeline — paste screenshots, extract values via OCR, and output structured Excel reports ready for client delivery.</p>
+  <div class="meta">
+    <span><i class="ti ti-code"></i> Node.js · OCR · Web App</span>
+    <span><i class="ti ti-cloud"></i> Hosted on Render</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="n">12</div><div class="l">BIG-IP devices monitored</div></div>
+    <div class="stat"><div class="n">~30 min</div><div class="l">Saved daily</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Metrics extracted per device</div></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Every day, I check the health of 12 F5 BIG-IP devices (6 LTM and 9 DNS high-availability pairs) — logging into each device's management interface, noting CPU utilization, memory utilization, and throughput, then manually entering the values into an Excel spreadsheet for client reporting.</p>
+  <p>This process took roughly 30–40 minutes every morning and was error-prone: transposing numbers, misreading percentages, or accidentally entering values into the wrong device row.</p>
+
+  <h2>What I built</h2>
+  <p>A web application with a simple workflow:</p>
+  <ul>
+    <li><strong>Paste device screenshots</strong> into the app — the same screenshots I was already taking during manual checks.</li>
+    <li><strong>OCR extraction</strong> parses CPU, memory, and throughput values from each screenshot automatically.</li>
+    <li><strong>Validation layer</strong> flags values that look unusual (CPU over 90%, memory spikes, throughput anomalies) for manual review before export.</li>
+    <li><strong>Excel output</strong> generates a formatted spreadsheet matching the exact template the client expects, with values mapped to the correct device rows.</li>
+  </ul>
+  <p>Two of the 12 devices (LTM-1 and LTM-6) have interface layouts that differ from the standard — their screenshots can't be parsed by the same OCR logic. For these, the app uses a manual capture mode where I enter the values directly, while still handling the mapping and Excel generation.</p>
+
+  <h2>Technical decisions</h2>
+  <ul>
+    <li><strong>Web app over CLI</strong> — a browser-based tool means I can paste screenshots directly (clipboard API), which is faster than saving images and passing file paths. The web UI also makes the validation step visual and immediate.</li>
+    <li><strong>OCR on the server</strong> — running OCR server-side means the processing is consistent regardless of which machine I'm checking from. No local dependencies to install.</li>
+    <li><strong>Template-matched Excel output</strong> — the Excel file matches the client's existing report template cell-for-cell, so no reformatting is needed downstream. The device order in the spreadsheet is locked to a specific sequence that the client expects.</li>
+  </ul>
+
+  <h2>What it taught me</h2>
+  <p>Building this tool reinforced a principle I keep coming back to in security work: <strong>automation is a security control, not just a convenience</strong>. Manual data entry introduces errors, and in a monitoring context, an error means a missed anomaly. By automating the extraction and mapping, I reduced the chance that an unusual value gets lost in a spreadsheet.</p>
+  <p>It also demonstrated a practical application of building tools to solve problems I encounter in the field — a skill that translates directly to building custom security tooling during penetration tests.</p>
+
+  <div class="tags">
+    <span class="tag">Automation</span><span class="tag">Node.js</span><span class="tag">OCR</span>
+    <span class="tag">F5 BIG-IP</span><span class="tag">Excel Reporting</span><span class="tag">Security Operations</span>
+  </div>
+
+  <div class="cta-row">
+    <a href="index.html#projects" class="btn btn-secondary"><i class="ti ti-arrow-left"></i> Back to Projects</a>
+  </div>
+</div>
+</body>
+</html>

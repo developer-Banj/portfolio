@@ -396,7 +396,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
       <span id="typingText"></span><span class="cursor"></span>
     </div>
     <p class="hero-sub aos" style="transition-delay:0.3s">
-      Penetration tester helping organizations secure web applications, REST APIs, and AI-built ("vibe-coded") software — identifying authentication flaws, broken authorization, injection points and business logic vulnerabilities before attackers do.
+      Penetration tester helping organizations secure web applications, REST APIs, internal networks, and AI-built ("vibe-coded") software — identifying authentication flaws, broken authorization, injection points, infrastructure vulnerabilities, and business logic issues before attackers do.
     </p>
     <div class="hero-btns aos" style="transition-delay:0.4s">
       <a href="#projects" class="btn btn-primary"><i class="ti ti-folder-open"></i> View Portfolio</a>
@@ -404,10 +404,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
       <a href="#contact" class="btn btn-outline"><i class="ti ti-calendar"></i> Book an Assessment</a>
     </div>
     <div class="hero-stats aos" style="transition-delay:0.5s">
-      <div><div class="stat-num"><span>10+</span></div><div class="stat-lbl">Labs Completed</div></div>
+      <div><div class="stat-num"><span>12+</span></div><div class="stat-lbl">Assessments Completed</div></div>
       <div><div class="stat-num"><span>OWASP</span></div><div class="stat-lbl">Web & API Top 10 Tested</div></div>
-      <div><div class="stat-num"><span>2+</span></div><div class="stat-lbl">Years in Security</div></div>
-      <div><div class="stat-num"><span>5+</span></div><div class="stat-lbl">Reports Written</div></div>
+      <div><div class="stat-num"><span>4</span></div><div class="stat-lbl">CVEs Discovered</div></div>
+      <div><div class="stat-num"><span>10+</span></div><div class="stat-lbl">Reports Written</div></div>
     </div>
     <div class="hacker-scene aos-right" style="transition-delay:0.3s">
       <canvas id="rainCanvas"></canvas>
@@ -546,9 +546,25 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
           <div class="skill-pill"><i class="ti ti-skull"></i> Metasploit</div>
           <div class="skill-pill"><i class="ti ti-wave-sine"></i> Wireshark</div>
           <div class="skill-pill"><i class="ti ti-lock-open"></i> Hashcat</div>
+          <div class="skill-pill"><i class="ti ti-search"></i> Semgrep</div>
+          <div class="skill-pill"><i class="ti ti-atom"></i> Nuclei</div>
+          <div class="skill-pill"><i class="ti ti-shield-check"></i> Trivy</div>
+          <div class="skill-pill"><i class="ti ti-users"></i> Responder</div>
         </div>
       </div>
       <div class="aos" style="transition-delay:0.2s">
+        <div class="skills-cat-title"><i class="ti ti-network" style="color:var(--green,#22c55e)"></i> Network & Infrastructure</div>
+        <div class="skills-pills">
+          <div class="skill-pill"><i class="ti ti-router"></i> Cisco Catalyst 9K</div>
+          <div class="skill-pill"><i class="ti ti-server"></i> Cisco ASR 9000</div>
+          <div class="skill-pill"><i class="ti ti-shield-lock"></i> F5 BIG-IP (LTM/DNS/ASM)</div>
+          <div class="skill-pill"><i class="ti ti-flame"></i> Palo Alto PA-5450</div>
+          <div class="skill-pill"><i class="ti ti-wifi"></i> UniFi</div>
+          <div class="skill-pill"><i class="ti ti-server"></i> Active Directory</div>
+          <div class="skill-pill"><i class="ti ti-cloud"></i> VMware ESXi</div>
+        </div>
+      </div>
+      <div class="aos" style="transition-delay:0.3s">
         <div class="skills-cat-title"><i class="ti ti-code" style="color:var(--purple)"></i> Development & Infrastructure</div>
         <div class="skills-pills">
           <div class="skill-pill"><i class="ti ti-brand-python"></i> Python</div>
@@ -629,6 +645,72 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
           </div>
         </div>
       </div>
+      <div class="project-card aos" style="transition-delay:0.5s">
+        <div class="project-thumb"><i class="ti ti-network project-thumb-ico"></i><span class="project-thumb-label">Internal · VAPT</span></div>
+        <div class="project-body">
+          <h4>Full Internal Network Penetration Test</h4>
+          <p>Company-authorized internal VAPT covering five targets — perimeter firewall, Active Directory, VMware ESXi hypervisor, UniFi controller, and company website. Discovered 4 CVEs (highest: CVSS 10.0) across the infrastructure.</p>
+          <div class="project-tags"><span class="p-tag">Nmap</span><span class="p-tag">Metasploit</span><span class="p-tag">Active Directory</span><span class="p-tag">CVE Discovery</span></div>
+          <div class="project-links">
+            <a href="internal-vapt.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card aos" style="transition-delay:0.6s">
+        <div class="project-thumb"><i class="ti ti-server project-thumb-ico"></i><span class="project-thumb-label">Web · API</span></div>
+        <div class="project-body">
+          <h4>Multi-Tenant Ticketing Platform Pentest</h4>
+          <p>Full-spectrum penetration test on a live multi-tenant service management platform — web application, REST API, database, and authentication flows. Found stored XSS, BOLA, BFLA, and mass-assignment vulnerabilities mapped to OWASP Top 10 and API Top 10.</p>
+          <div class="project-tags"><span class="p-tag">Burp Suite</span><span class="p-tag">Postman</span><span class="p-tag">JWT</span><span class="p-tag">OWASP Top 10</span></div>
+          <div class="project-links">
+            <a href="ticketing-pentest.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card aos" style="transition-delay:0.7s">
+        <div class="project-thumb"><i class="ti ti-device-desktop-analytics project-thumb-ico"></i><span class="project-thumb-label">SOC · WAF</span></div>
+        <div class="project-body">
+          <h4>SOC Monitoring & WAF Incident Analysis</h4>
+          <p>Daily monitoring and threat escalation for a major telecom client — health checks on F5 BIG-IP (LTM/DNS/ASM) and Palo Alto PA-5450 devices, WAF correlation incident analysis and reporting across multiple sites.</p>
+          <div class="project-tags"><span class="p-tag">F5 BIG-IP</span><span class="p-tag">Palo Alto</span><span class="p-tag">WAF</span><span class="p-tag">Incident Analysis</span></div>
+          <div class="project-links">
+            <a href="soc-monitoring.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card aos" style="transition-delay:0.8s">
+        <div class="project-thumb"><i class="ti ti-chart-bar project-thumb-ico"></i><span class="project-thumb-label">Automation</span></div>
+        <div class="project-body">
+          <h4>F5 Health-Check Monitoring Dashboard</h4>
+          <p>Built a web app to automate daily F5 BIG-IP device health checks (CPU, memory, throughput) across 12 devices — reads performance screenshots and outputs a completed monitoring spreadsheet, replacing a manual process.</p>
+          <div class="project-tags"><span class="p-tag">Node.js</span><span class="p-tag">OCR</span><span class="p-tag">F5 BIG-IP</span><span class="p-tag">Automation</span></div>
+          <div class="project-links">
+            <a href="f5-dashboard.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card aos" style="transition-delay:0.9s">
+        <div class="project-thumb"><i class="ti ti-brand-docker project-thumb-ico"></i><span class="project-thumb-label">DevSecOps</span></div>
+        <div class="project-body">
+          <h4>Docker Pentest Sandbox</h4>
+          <p>Shared Docker-based scanning environment for running security assessments across multiple projects — Semgrep, Gitleaks, Trivy, TruffleHog, Nuclei, and npm audit. Identified and fixed a cross-project contamination issue from a shared .git directory.</p>
+          <div class="project-tags"><span class="p-tag">Docker</span><span class="p-tag">Semgrep</span><span class="p-tag">Trivy</span><span class="p-tag">Nuclei</span></div>
+          <div class="project-links">
+            <a href="pentest-sandbox.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card aos" style="transition-delay:1.0s">
+        <div class="project-thumb"><i class="ti ti-presentation project-thumb-ico"></i><span class="project-thumb-label">Training</span></div>
+        <div class="project-body">
+          <h4>VAPT Training Session for Engineers</h4>
+          <p>Designed and delivered a 60-minute VAPT introduction to network engineers and interns — covering vulnerability assessment vs penetration testing, OWASP frameworks, and a live exploitation demo using real lab environments.</p>
+          <div class="project-tags"><span class="p-tag">Training</span><span class="p-tag">OWASP</span><span class="p-tag">Live Demo</span><span class="p-tag">Knowledge Sharing</span></div>
+          <div class="project-links">
+            <a href="vapt-training.html" class="primary"><i class="ti ti-book"></i> Read Writeup</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -695,12 +777,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
       <div class="tl-item aos" style="transition-delay:0.1s">
         <div class="tl-dot active"></div>
         <div class="tl-date">Mar 2026 — Present</div>
-        <div class="tl-card"><h4>Security & QA Engineer (Self-Directed) — Treten Networks Limited</h4><p>Web-application and API penetration testing on a full-stack, multi-tenant service-management platform (ASMP) — authentication flows, JWT handling, role-based access control across customer, engineer, and admin portals. Found and helped remediate BOLA, BFLA, and mass-assignment issues in line with the OWASP API Security Top 10.</p></div>
+        <div class="tl-card"><h4>Security & QA Engineer — Treten Networks Limited</h4><p>Full-spectrum penetration testing across web applications, APIs, and internal infrastructure. Conducted an authorized internal VAPT (Active Directory, VMware ESXi, perimeter firewall, UniFi controller) discovering 4 CVEs including a CVSS 10.0. Also performed web + API + auth pentesting on a live multi-tenant platform, identifying stored XSS, BOLA, BFLA, and JWT vulnerabilities. Delivered a VAPT training session to engineering staff.</p></div>
+      </div>
+      <div class="tl-item aos" style="transition-delay:0.15s">
+        <div class="tl-dot active"></div>
+        <div class="tl-date">Mar 2026 — Present</div>
+        <div class="tl-card"><h4>SOC Analyst (Vendor) — Monitoring for MTN Nigeria</h4><p>Daily SOC monitoring, health checks, and threat escalation for a major telecom client — F5 BIG-IP (LTM/DNS/ASM) and Palo Alto PA-5450 devices across multiple sites. WAF correlation incident analysis, attack-type classification, and recurring reporting.</p></div>
       </div>
       <div class="tl-item aos" style="transition-delay:0.2s">
         <div class="tl-dot active"></div>
         <div class="tl-date">Mar 2026 — Present</div>
-        <div class="tl-card"><h4>Network Support Engineer (Intern) — Treten Networks Limited</h4><p>Supporting deployment, configuration, and troubleshooting of enterprise network infrastructure — routers, switches, firewalls, wireless access points, and fibre connectivity — across client environments within an ISO 27001:2013-certified operation.</p></div>
+        <div class="tl-card"><h4>Network Support Engineer (Intern) — Treten Networks Limited</h4><p>Deployment, configuration, and troubleshooting of enterprise network infrastructure — Cisco Catalyst 9K switches, ASR 9000 routers, firewalls, wireless access points, and fibre connectivity — across client data centers within an ISO 27001:2013-certified operation.</p></div>
       </div>
       <div class="tl-item aos" style="transition-delay:0.3s">
         <div class="tl-dot"></div>
@@ -903,15 +990,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
         <h5>Services</h5>
         <a href="#services">Web App Pentesting</a>
         <a href="#services">API Pentesting</a>
+        <a href="#services">Network Pentesting</a>
         <a href="#services">Vibe-Coded App Audits</a>
-        <a href="#services">Business Logic Testing</a>
       </div>
       <div class="footer-col">
         <h5>Portfolio</h5>
         <a href="studiodesk.html">StudioDesk Assessment</a>
-        <a href="#projects">crAPI Assessment</a>
-        <a href="phisheye.html">PhishEye</a>
-        <a href="#blog">Blog Write-ups</a>
+        <a href="crapi-writeup.html">crAPI Assessment</a>
+        <a href="internal-vapt.html">Internal Network VAPT</a>
+        <a href="soc-monitoring.html">SOC & WAF Analysis</a>
       </div>
       <div class="footer-col">
         <h5>Resources</h5>
