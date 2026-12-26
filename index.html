@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>David Banjo — Penetration Tester</title>
-<meta name="description" content="Penetration tester helping organizations secure web applications, APIs, and AI-built software by finding vulnerabilities before attackers do."/>
+<meta name="description" content="Penetration tester helping organizations secure web applications, APIs, internal networks, and AI-built software by finding vulnerabilities before attackers do."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -193,17 +193,33 @@ button{cursor:pointer;font-family:var(--font);}
 .project-links a.github:hover{background:#fff;border-color:#fff;color:var(--bg0);}
 
 /* ── METHODOLOGY ── */
-.method-flow{display:flex;flex-direction:column;gap:0;position:relative;max-width:760px;margin:0 auto;}
-.method-flow::before{content:'';position:absolute;left:26px;top:40px;bottom:40px;width:2px;background:linear-gradient(to bottom,var(--blue),var(--cyan),transparent);}
-.method-step{display:flex;gap:1.5rem;align-items:flex-start;padding:1.25rem 0;cursor:pointer;}
-.method-num{width:52px;height:52px;border-radius:50%;background:var(--bg2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue-xl);font-family:var(--mono);flex-shrink:0;transition:all 0.25s;z-index:1;}
-.method-step:hover .method-num,.method-step.active .method-num{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 16px rgba(37,99,235,0.5);}
-.method-content{padding-top:12px;flex:1;}
-.method-content h4{font-size:15px;font-weight:600;color:#fff;margin-bottom:4px;}
-.method-content p{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s;opacity:0;}
-.method-step.active .method-content p,.method-step:hover .method-content p{max-height:100px;opacity:1;}
-.method-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s;opacity:0;}
-.method-step.active .method-tools,.method-step:hover .method-tools{max-height:60px;opacity:1;}
+.method-cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px;margin:0 auto;}
+.method-domain-card{padding:1.75rem;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);cursor:pointer;transition:all 0.3s;}
+.method-domain-card:hover{border-color:rgba(37,99,235,0.4);transform:translateY(-2px);}
+.method-domain-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(37,99,235,0.15),rgba(6,182,212,0.1));display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--blue-xl);margin-bottom:1rem;}
+.method-domain-card h4{font-size:16px;font-weight:600;color:#fff;margin-bottom:6px;}
+.method-domain-summary{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:0;}
+
+/* ── METHODOLOGY OVERLAY ── */
+.method-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);z-index:9999;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+.method-overlay.active{display:flex;opacity:1;}
+.method-overlay-inner{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2.5rem;max-width:680px;width:90%;max-height:85vh;overflow-y:auto;position:relative;}
+.method-overlay-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;z-index:1;}
+.method-overlay-close:hover{background:var(--blue);border-color:var(--blue);}
+.method-overlay-title{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;}
+.method-overlay-title .method-domain-icon{margin-bottom:0;}
+.method-overlay-title h3{font-size:20px;font-weight:700;color:#fff;}
+.method-ol-flow{display:flex;flex-direction:column;gap:0;position:relative;max-width:100%;}
+.method-ol-flow::before{content:'';position:absolute;left:26px;top:40px;bottom:40px;width:2px;background:linear-gradient(to bottom,var(--blue),var(--cyan),transparent);}
+.method-ol-step{display:flex;gap:1.5rem;align-items:flex-start;padding:1rem 0;cursor:pointer;}
+.method-ol-num{width:52px;height:52px;border-radius:50%;background:var(--bg2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue-xl);font-family:var(--mono);flex-shrink:0;transition:all 0.25s;z-index:1;}
+.method-ol-step:hover .method-ol-num{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 16px rgba(37,99,235,0.5);}
+.method-ol-content{padding-top:12px;flex:1;}
+.method-ol-content h4{font-size:15px;font-weight:600;color:#fff;margin-bottom:4px;}
+.method-ol-content p{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s;opacity:0;}
+.method-ol-step:hover .method-ol-content p{max-height:120px;opacity:1;}
+.method-ol-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s;opacity:0;}
+.method-ol-step:hover .method-ol-tools{max-height:60px;opacity:1;}
 
 /* ── TIMELINE ── */
 .timeline{position:relative;padding-left:2rem;}
@@ -243,19 +259,6 @@ button{cursor:pointer;font-family:var(--font);}
 .blog-date{font-size:11px;color:var(--muted);}
 .blog-read{font-size:12px;color:var(--blue-xl);display:flex;align-items:center;gap:4px;font-weight:500;}
 
-/* ── TESTIMONIALS ── */
-.testimonials-wrap{position:relative;overflow:hidden;}
-.testimonials-track{display:flex;gap:20px;transition:transform 0.5s ease;}
-.testimonial-card{min-width:360px;padding:2rem;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);flex-shrink:0;}
-.testi-quote{font-size:32px;color:var(--blue);line-height:1;margin-bottom:1rem;}
-.testi-text{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:1.25rem;font-style:italic;}
-.testi-author{display:flex;align-items:center;gap:12px;}
-.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#fff;flex-shrink:0;}
-.testi-name{font-size:14px;font-weight:600;color:#fff;}
-.testi-role{font-size:12px;color:var(--muted);}
-.testi-controls{display:flex;gap:10px;margin-top:1.5rem;justify-content:center;}
-.testi-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;}
-.testi-btn:hover{background:var(--blue);border-color:var(--blue);}
 
 /* ── CONTACT ── */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
@@ -346,8 +349,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
   .hero-stats{gap:1.5rem;}
   .form-row{grid-template-columns:1fr;}
   .footer-top{grid-template-columns:1fr;}
-  .method-flow::before{left:25px;}
-  .testimonial-card{min-width:280px;}
+  .method-cards-grid{grid-template-columns:1fr;}
+  .method-overlay-inner{padding:1.5rem;max-height:90vh;}
 }
 </style>
 </head>
@@ -390,7 +393,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
   <div class="hero-inner">
     <div class="hero-badge aos"><i class="ti ti-shield-check"></i> Penetration Tester · Open to Opportunities</div>
     <h1 class="aos" style="transition-delay:0.1s">
-       I Find the Holes<br>Attackers<br><span class="grad">Exploit in Software.</span>
+       I Find the Holes<br>Attackers<br><span class="grad">Exploit in Systems.</span>
     </h1>
     <div class="hero-typing aos" style="transition-delay:0.2s">
       <span id="typingText"></span><span class="cursor"></span>
@@ -476,17 +479,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
       </div>
       <div class="about-content aos-right">
         <div class="section-tag"><i class="ti ti-user"></i> About Me</div>
-        <h3>API Security is not just what I do —<br>it's how I think.</h3>
-        <p>I'm David Banjo, a cybersecurity practitioner with a foundation in enterprise networking who has narrowed my focus to what I believe is the most critical and under-tested attack surface in modern software: <strong style="color:#fff">APIs</strong>.</p>
-        <p>Backed by an enterprise-networking foundation, I understand both the infrastructure layer and the application layer — which gives me a vantage point most pure application testers don't have when assessing API security.</p>
-        <p>My current focus is drilling deep into the OWASP API Security Top 10, JWT attack chains, broken object-level authorization, and business logic flaws — with a growing focus on the security of AI-built ("vibe-coded") applications. I document everything through write-ups and technical blog posts.</p>
+        <h3>Security Testing is not just what I do —<br>it's how I think.</h3>
+        <p>I'm David Banjo, a cybersecurity practitioner with a foundation in enterprise networking who tests across the full stack — from <strong style="color:#fff">APIs and web applications</strong> to <strong style="color:#fff">internal networks and infrastructure</strong>.</p>
+        <p>Backed by an enterprise-networking foundation, I understand both the infrastructure layer and the application layer — which gives me a vantage point most pure application testers don't have when assessing security.</p>
+        <p>My current focus spans the OWASP API Security Top 10, JWT attack chains, broken authorization, internal network penetration testing, and business logic flaws — with a growing focus on the security of AI-built ("vibe-coded") applications. I document everything through write-ups and technical blog posts.</p>
         <p>Longer term, I'm building a pathway to help African talent break into cybersecurity careers.</p>
         <div class="about-tags">
           <span class="tag">REST APIs</span>
           <span class="tag">JWT</span><span class="tag">Burp Suite</span>
-          <span class="tag">OWASP ZAP</span><span class="tag">Postman</span><span class="tag">Python</span>
-          <span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Git</span>
-          <span class="tag">Kali Linux</span>
+          <span class="tag">OWASP ZAP</span><span class="tag">Nmap</span><span class="tag">Python</span>
+          <span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Active Directory</span>
+          <span class="tag">Kali Linux</span><span class="tag">Metasploit</span>
         </div>
       </div>
     </div>
@@ -499,17 +502,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
 <section class="section" id="services" style="background:linear-gradient(180deg,transparent,rgba(37,99,235,0.03),transparent);">
   <div class="section-inner">
     <div class="section-tag aos"><i class="ti ti-briefcase"></i> What I Offer</div>
-    <h2 class="section-title aos" style="transition-delay:0.1s">Services <span class="grad">Designed for</span><br>Modern Software Security</h2>
-    <p class="section-sub aos" style="transition-delay:0.2s">From full web and API penetration tests to targeted assessments of AI-built apps, I help organizations identify and fix vulnerabilities before attackers find them.</p>
+    <h2 class="section-title aos" style="transition-delay:0.1s">Vulnerability Assessment <span class="grad">&</span><br>Penetration Testing</h2>
+    <p class="section-sub aos" style="transition-delay:0.2s">End-to-end VAPT across web applications, APIs, internal networks, and AI-built software — finding what attackers will find first.</p>
     <div class="services-grid">
-      <div class="service-card aos"><div class="service-ico"><i class="ti ti-world"></i></div><h4>Web Application Penetration Testing</h4><p>End-to-end security testing of web applications against the OWASP Top 10 — authentication, session handling, access control and injection flaws.</p></div>
-      <div class="service-card aos" style="transition-delay:0.05s"><div class="service-ico"><i class="ti ti-api"></i></div><h4>API Penetration Testing</h4><p>Security testing of REST and modern APIs against the OWASP API Security Top 10 and beyond.</p></div>
-      <div class="service-card aos" style="transition-delay:0.1s"><div class="service-ico"><i class="ti ti-sparkles"></i></div><h4>AI-Built ("Vibe-Coded") App Assessments</h4><p>Security review of apps shipped straight out of AI app builders — automated baseline scanning plus manual authorization and logic testing.</p></div>
-      <div class="service-card aos" style="transition-delay:0.2s"><div class="service-ico"><i class="ti ti-lock-open"></i></div><h4>Authentication & Authorization</h4><p>BOLA, BFLA, and broken authentication testing across sessions, API keys, and token-based systems.</p></div>
+      <div class="service-card aos"><div class="service-ico"><i class="ti ti-world"></i></div><h4>Web Application VAPT</h4><p>End-to-end vulnerability assessment and penetration testing of web applications against the OWASP Top 10 — authentication, session handling, access control and injection flaws.</p></div>
+      <div class="service-card aos" style="transition-delay:0.05s"><div class="service-ico"><i class="ti ti-api"></i></div><h4>API Penetration Testing</h4><p>Security testing of REST and modern APIs against the OWASP API Security Top 10 — BOLA, BFLA, JWT attacks, and business logic flaws.</p></div>
+      <div class="service-card aos" style="transition-delay:0.1s"><div class="service-ico"><i class="ti ti-network"></i></div><h4>Internal Network VAPT</h4><p>Active Directory, VMware ESXi, firewalls, wireless controllers — vulnerability scanning and exploitation across internal infrastructure.</p></div>
+      <div class="service-card aos" style="transition-delay:0.15s"><div class="service-ico"><i class="ti ti-sparkles"></i></div><h4>AI-Built App Assessments</h4><p>Security review of "vibe-coded" apps shipped from AI builders — automated baseline scanning plus manual authorization and logic testing.</p></div>
+      <div class="service-card aos" style="transition-delay:0.2s"><div class="service-ico"><i class="ti ti-lock-open"></i></div><h4>Authentication & Authorization</h4><p>JWT attack chains, broken authentication, BOLA/BFLA, privilege escalation, and tenant isolation testing across sessions and token-based systems.</p></div>
       <div class="service-card aos" style="transition-delay:0.25s"><div class="service-ico"><i class="ti ti-bug"></i></div><h4>Business Logic Testing</h4><p>Identifying logic flaws that automated scanners miss — price manipulation, rate bypass, and workflow abuse.</p></div>
-      <div class="service-card aos" style="transition-delay:0.3s"><div class="service-ico"><i class="ti ti-file-description"></i></div><h4>API Documentation Review</h4><p>Security review of Swagger/OpenAPI specs to identify exposed sensitive endpoints and insecure configurations.</p></div>
-      <div class="service-card aos" style="transition-delay:0.35s"><div class="service-ico"><i class="ti ti-radar"></i></div><h4>API Reconnaissance</h4><p>Passive and active API discovery — endpoint enumeration, parameter mining, and attack surface mapping.</p></div>
-      <div class="service-card aos" style="transition-delay:0.4s"><div class="service-ico"><i class="ti ti-report"></i></div><h4>Security Report & Remediation</h4><p>Professional pentest reports with clear CVSS scores, proof-of-concept evidence and developer-friendly fix guidance.</p></div>
+      <div class="service-card aos" style="transition-delay:0.3s"><div class="service-ico"><i class="ti ti-radar"></i></div><h4>Reconnaissance & Enumeration</h4><p>Passive and active discovery — endpoint enumeration, network scanning, parameter mining, and attack surface mapping.</p></div>
+      <div class="service-card aos" style="transition-delay:0.35s"><div class="service-ico"><i class="ti ti-report"></i></div><h4>VAPT Reporting & Remediation</h4><p>Professional pentest reports with CVSS scores, proof-of-concept evidence, and developer-friendly remediation guidance.</p></div>
     </div>
   </div>
 </section>
@@ -521,7 +524,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
   <div class="section-inner">
     <div class="section-tag aos"><i class="ti ti-terminal"></i> Technical Skills</div>
     <h2 class="section-title aos" style="transition-delay:0.1s">Tools of the <span class="grad">Trade</span></h2>
-    <p class="section-sub aos" style="transition-delay:0.2s">A curated set of tools and technologies I use daily across web, API, and AI-built app security assessments.</p>
+    <p class="section-sub aos" style="transition-delay:0.2s">A curated set of tools and technologies I use daily across web, API, network, and infrastructure security assessments.</p>
     <div class="skills-cats">
       <div class="aos">
         <div class="skills-cat-title"><i class="ti ti-shield-lock" style="color:var(--cyan)"></i> Web & API Security</div>
@@ -586,7 +589,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
   <div class="section-inner">
     <div class="section-tag aos"><i class="ti ti-folder-open"></i> Portfolio</div>
     <h2 class="section-title aos" style="transition-delay:0.1s">Security <span class="grad">Projects & Labs</span></h2>
-    <p class="section-sub aos" style="transition-delay:0.2s">Hands-on projects and security research — spanning web apps, APIs, and the AI-built software that's shipping faster than it's being reviewed.</p>
+    <p class="section-sub aos" style="transition-delay:0.2s">Hands-on projects and security research — spanning web apps, APIs, internal networks, and AI-built software.</p>
     <div class="projects-grid">
       <div class="project-card aos">
         <div class="project-thumb"><i class="ti ti-sparkles project-thumb-ico"></i><span class="project-thumb-label">Vibe-Coded App</span></div>
@@ -721,40 +724,88 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
 <section class="section" id="methodology">
   <div class="section-inner">
     <div class="section-tag aos"><i class="ti ti-git-branch"></i> How I Work</div>
-    <h2 class="section-title aos" style="transition-delay:0.1s">API Testing <span class="grad">Methodology</span></h2>
-    <p class="section-sub aos" style="transition-delay:0.2s">A structured, repeatable approach to API security testing — click any stage to explore what it involves.</p>
-    <div class="method-flow">
-      <div class="method-step aos" onclick="toggleMethod(this)">
-        <div class="method-num">01</div>
-        <div class="method-content"><h4>Reconnaissance</h4><p>Passive and active discovery of API endpoints, documentation, and attack surface. Includes Google dorking, Shodan queries, GitHub secret leaks, and JS file analysis.</p><div class="method-tools"><span class="tag">Shodan</span><span class="tag">Google Dorks</span><span class="tag">FFuF</span><span class="tag">truffleHog</span></div></div>
+    <h2 class="section-title aos" style="transition-delay:0.1s">VAPT <span class="grad">Methodologies</span></h2>
+    <p class="section-sub aos" style="transition-delay:0.2s">Different environments need different approaches — here's how I test across each domain.</p>
+    <div class="method-cards-grid">
+      <div class="method-domain-card aos" onclick="openMethodOverlay('api')">
+        <div class="method-domain-icon"><i class="ti ti-api"></i></div>
+        <h4>API Penetration Testing</h4>
+        <p class="method-domain-summary">OWASP API Security Top 10 coverage across REST endpoints</p>
       </div>
-      <div class="method-step aos" style="transition-delay:0.05s" onclick="toggleMethod(this)">
-        <div class="method-num">02</div>
-        <div class="method-content"><h4>Documentation Review</h4><p>Analysis of Swagger/OpenAPI specs, Postman collections, and API documentation to identify exposed endpoints, insecure parameters, and design-level vulnerabilities.</p><div class="method-tools"><span class="tag">Swagger UI</span><span class="tag">Postman</span><span class="tag">OpenAPI</span></div></div>
+      <div class="method-domain-card aos" style="transition-delay:0.1s" onclick="openMethodOverlay('web')">
+        <div class="method-domain-icon"><i class="ti ti-world"></i></div>
+        <h4>Web Application Testing</h4>
+        <p class="method-domain-summary">OWASP Top 10 assessment of web application attack surfaces</p>
       </div>
-      <div class="method-step aos" style="transition-delay:0.1s" onclick="toggleMethod(this)">
-        <div class="method-num">03</div>
-        <div class="method-content"><h4>Authentication Testing</h4><p>JWT attacks (alg:none, key confusion, weak secrets), API key enumeration, and credential stuffing against authentication endpoints.</p><div class="method-tools"><span class="tag">jwt_tool</span><span class="tag">Burp Suite</span><span class="tag">Hashcat</span></div></div>
+      <div class="method-domain-card aos" style="transition-delay:0.2s" onclick="openMethodOverlay('network')">
+        <div class="method-domain-icon"><i class="ti ti-network"></i></div>
+        <h4>Internal Network VAPT</h4>
+        <p class="method-domain-summary">Active Directory, infrastructure, and lateral movement testing</p>
       </div>
-      <div class="method-step aos" style="transition-delay:0.15s" onclick="toggleMethod(this)">
-        <div class="method-num">04</div>
-        <div class="method-content"><h4>Authorization Testing</h4><p>BOLA and BFLA testing across all object types, horizontal and vertical privilege escalation, and tenant isolation bypass in multi-tenant APIs.</p><div class="method-tools"><span class="tag">Burp Suite</span><span class="tag">Postman</span><span class="tag">AuthMatrix</span></div></div>
+      <div class="method-domain-card aos" style="transition-delay:0.3s" onclick="openMethodOverlay('va')">
+        <div class="method-domain-icon"><i class="ti ti-shield-check"></i></div>
+        <h4>Vulnerability Assessment</h4>
+        <p class="method-domain-summary">Automated + manual vulnerability scanning and validation</p>
       </div>
-      <div class="method-step aos" style="transition-delay:0.2s" onclick="toggleMethod(this)">
-        <div class="method-num">05</div>
-        <div class="method-content"><h4>Input Validation</h4><p>SQL injection, NoSQL injection, XXE, SSRF, and command injection via API parameters. Mass assignment and parameter pollution testing.</p><div class="method-tools"><span class="tag">SQLMap</span><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span></div></div>
+    </div>
+
+    <!-- OVERLAYS -->
+    <div class="method-overlay" id="overlay-api" onclick="if(event.target===this)closeMethodOverlay()">
+      <div class="method-overlay-inner">
+        <button class="method-overlay-close" onclick="closeMethodOverlay()"><i class="ti ti-x"></i></button>
+        <div class="method-overlay-title"><div class="method-domain-icon"><i class="ti ti-api"></i></div><h3>API Penetration Testing</h3></div>
+        <div class="method-ol-flow">
+          <div class="method-ol-step"><div class="method-ol-num">01</div><div class="method-ol-content"><h4>Reconnaissance & Documentation Review</h4><p>Passive and active discovery of API endpoints via Swagger/OpenAPI specs, Postman collections, and JS file analysis. Endpoint enumeration and attack surface mapping.</p><div class="method-ol-tools"><span class="tag">Swagger UI</span><span class="tag">FFuF</span><span class="tag">truffleHog</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">02</div><div class="method-ol-content"><h4>Authentication Testing</h4><p>JWT attacks (alg:none, RS256→HS256 key confusion, weak secrets), API key enumeration, and credential stuffing against authentication endpoints.</p><div class="method-ol-tools"><span class="tag">jwt_tool</span><span class="tag">Burp Suite</span><span class="tag">Hashcat</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">03</div><div class="method-ol-content"><h4>Authorization Testing</h4><p>BOLA and BFLA testing across all object types, horizontal and vertical privilege escalation, and tenant isolation bypass in multi-tenant APIs.</p><div class="method-ol-tools"><span class="tag">Burp Suite</span><span class="tag">AuthMatrix</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">04</div><div class="method-ol-content"><h4>Input Validation & Injection</h4><p>SQL injection, NoSQL injection, SSRF, and command injection via API parameters. Mass assignment and parameter pollution testing.</p><div class="method-ol-tools"><span class="tag">SQLMap</span><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">05</div><div class="method-ol-content"><h4>Business Logic & Rate Limiting</h4><p>Price manipulation, coupon abuse, workflow bypass, race conditions, and missing rate limit testing that automated tools cannot detect.</p><div class="method-ol-tools"><span class="tag">Burp Intruder</span><span class="tag">Python Scripts</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">06</div><div class="method-ol-content"><h4>Reporting & Remediation</h4><p>Professional pentest report with CVSS scores, proof-of-concept steps, attack scenarios, and developer-friendly remediation guidance.</p><div class="method-ol-tools"><span class="tag">CVSS 3.1</span><span class="tag">PDF Report</span></div></div></div>
+        </div>
       </div>
-      <div class="method-step aos" style="transition-delay:0.25s" onclick="toggleMethod(this)">
-        <div class="method-num">06</div>
-        <div class="method-content"><h4>Business Logic Testing</h4><p>Identifying logic flaws unique to the application — price manipulation, coupon abuse, workflow bypass, and race conditions that automated tools cannot detect.</p><div class="method-tools"><span class="tag">Burp Suite</span><span class="tag">Manual Testing</span><span class="tag">Python Scripts</span></div></div>
+    </div>
+
+    <div class="method-overlay" id="overlay-web" onclick="if(event.target===this)closeMethodOverlay()">
+      <div class="method-overlay-inner">
+        <button class="method-overlay-close" onclick="closeMethodOverlay()"><i class="ti ti-x"></i></button>
+        <div class="method-overlay-title"><div class="method-domain-icon"><i class="ti ti-world"></i></div><h3>Web Application Testing</h3></div>
+        <div class="method-ol-flow">
+          <div class="method-ol-step"><div class="method-ol-num">01</div><div class="method-ol-content"><h4>Application Mapping</h4><p>Technology fingerprinting, directory brute-forcing, and sitemap analysis to map the full attack surface of the web application.</p><div class="method-ol-tools"><span class="tag">Nmap</span><span class="tag">FFuF</span><span class="tag">Wappalyzer</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">02</div><div class="method-ol-content"><h4>Authentication & Session Testing</h4><p>Login bypass, session fixation, cookie security, password policy testing, and multi-factor authentication assessment.</p><div class="method-ol-tools"><span class="tag">Burp Suite Pro</span><span class="tag">Hydra</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">03</div><div class="method-ol-content"><h4>Injection & XSS Testing</h4><p>Stored, Reflected, and DOM-based XSS. SQL injection, CSRF, template injection, and server-side request forgery across all input vectors.</p><div class="method-ol-tools"><span class="tag">Burp Suite Pro</span><span class="tag">OWASP ZAP</span><span class="tag">SQLMap</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">04</div><div class="method-ol-content"><h4>Access Control & Privilege Escalation</h4><p>Horizontal and vertical privilege escalation, IDOR, forced browsing, and role-based access control bypass testing.</p><div class="method-ol-tools"><span class="tag">Burp Suite Pro</span><span class="tag">Manual Testing</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">05</div><div class="method-ol-content"><h4>Configuration & File Upload Testing</h4><p>Security headers, CORS misconfiguration, file upload bypass, and server-side misconfiguration checks.</p><div class="method-ol-tools"><span class="tag">Nuclei</span><span class="tag">Semgrep</span><span class="tag">Nikto</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">06</div><div class="method-ol-content"><h4>Reporting & Remediation</h4><p>Professional report with proof-of-concept reproduction steps, business impact analysis, and prioritized fix guidance for the development team.</p><div class="method-ol-tools"><span class="tag">CVSS 3.1</span><span class="tag">PDF Report</span></div></div></div>
+        </div>
       </div>
-      <div class="method-step aos" style="transition-delay:0.3s" onclick="toggleMethod(this)">
-        <div class="method-num">07</div>
-        <div class="method-content"><h4>Rate Limiting & DoS</h4><p>Testing for missing rate limits, resource exhaustion, and unrestricted resource consumption that could lead to service disruption or account takeover.</p><div class="method-tools"><span class="tag">Burp Intruder</span><span class="tag">Python</span><span class="tag">Wfuzz</span></div></div>
+    </div>
+
+    <div class="method-overlay" id="overlay-network" onclick="if(event.target===this)closeMethodOverlay()">
+      <div class="method-overlay-inner">
+        <button class="method-overlay-close" onclick="closeMethodOverlay()"><i class="ti ti-x"></i></button>
+        <div class="method-overlay-title"><div class="method-domain-icon"><i class="ti ti-network"></i></div><h3>Internal Network VAPT</h3></div>
+        <div class="method-ol-flow">
+          <div class="method-ol-step"><div class="method-ol-num">01</div><div class="method-ol-content"><h4>Network Scanning & Enumeration</h4><p>Host discovery, port scanning, and service enumeration across the internal network to identify live hosts, open ports, and running services.</p><div class="method-ol-tools"><span class="tag">Nmap</span><span class="tag">Nessus</span><span class="tag">CrackMapExec</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">02</div><div class="method-ol-content"><h4>LLMNR/NBT-NS Poisoning</h4><p>Capturing NTLMv2 hashes via Link-Local Multicast Name Resolution and NetBIOS Name Service poisoning on the local network.</p><div class="method-ol-tools"><span class="tag">Responder</span><span class="tag">Wireshark</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">03</div><div class="method-ol-content"><h4>Credential Attacks</h4><p>Offline hash cracking, password spraying, credential reuse testing, and Kerberoasting to obtain valid domain credentials.</p><div class="method-ol-tools"><span class="tag">Hashcat</span><span class="tag">Impacket</span><span class="tag">CrackMapExec</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">04</div><div class="method-ol-content"><h4>Active Directory Enumeration</h4><p>Domain trust mapping, user/group enumeration, ACL analysis, and attack path identification from compromised user to Domain Admin.</p><div class="method-ol-tools"><span class="tag">Bloodhound</span><span class="tag">ldapdomaindump</span><span class="tag">PowerView</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">05</div><div class="method-ol-content"><h4>Lateral Movement & Privilege Escalation</h4><p>Pass-the-hash, PSExec, WMI execution, and token impersonation to move laterally and escalate privileges to Domain Admin.</p><div class="method-ol-tools"><span class="tag">Impacket</span><span class="tag">Metasploit</span><span class="tag">Evil-WinRM</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">06</div><div class="method-ol-content"><h4>Infrastructure Exploitation</h4><p>VMware ESXi vulnerabilities, firewall misconfigurations, wireless controller weaknesses, and hypervisor-level access testing.</p><div class="method-ol-tools"><span class="tag">Metasploit</span><span class="tag">Nmap</span><span class="tag">CVE Research</span></div></div></div>
+        </div>
       </div>
-      <div class="method-step aos" style="transition-delay:0.35s" onclick="toggleMethod(this)">
-        <div class="method-num">08</div>
-        <div class="method-content"><h4>Reporting</h4><p>Professional pentest report with CVSS scores, proof-of-concept reproduction steps, attack scenarios, business impact, and prioritized developer-friendly remediation guidance.</p><div class="method-tools"><span class="tag">CVSS 3.1</span><span class="tag">PDF Report</span><span class="tag">Remediation Guide</span></div></div>
+    </div>
+
+    <div class="method-overlay" id="overlay-va" onclick="if(event.target===this)closeMethodOverlay()">
+      <div class="method-overlay-inner">
+        <button class="method-overlay-close" onclick="closeMethodOverlay()"><i class="ti ti-x"></i></button>
+        <div class="method-overlay-title"><div class="method-domain-icon"><i class="ti ti-shield-check"></i></div><h3>Vulnerability Assessment</h3></div>
+        <div class="method-ol-flow">
+          <div class="method-ol-step"><div class="method-ol-num">01</div><div class="method-ol-content"><h4>Automated Scanning</h4><p>Running multiple scanning tools in parallel for broad coverage — network scanners, web scanners, container image scanners, and static code analysis.</p><div class="method-ol-tools"><span class="tag">Nuclei</span><span class="tag">Nmap</span><span class="tag">Trivy</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">02</div><div class="method-ol-content"><h4>Manual Validation</h4><p>Verifying scanner output to eliminate false positives, confirming exploitability, and identifying false negatives that automated tools missed.</p><div class="method-ol-tools"><span class="tag">Burp Suite</span><span class="tag">Manual Testing</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">03</div><div class="method-ol-content"><h4>CVE Identification & Scoring</h4><p>Mapping discovered vulnerabilities to known CVEs, calculating CVSS scores, and assessing real-world exploitability in the target environment.</p><div class="method-ol-tools"><span class="tag">CVSS 3.1</span><span class="tag">NVD</span><span class="tag">Exploit-DB</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">04</div><div class="method-ol-content"><h4>Source Code & Config Review</h4><p>Static analysis for hardcoded secrets, insecure configurations, dependency vulnerabilities, and code-level security issues.</p><div class="method-ol-tools"><span class="tag">Semgrep</span><span class="tag">Gitleaks</span><span class="tag">TruffleHog</span></div></div></div>
+          <div class="method-ol-step"><div class="method-ol-num">05</div><div class="method-ol-content"><h4>Risk-Prioritized Reporting</h4><p>Findings ranked by business impact and exploitability, with clear remediation steps, evidence screenshots, and timelines for each severity level.</p><div class="method-ol-tools"><span class="tag">PDF Report</span><span class="tag">Remediation Guide</span></div></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -767,7 +818,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
   <div class="section-inner">
     <div class="section-tag aos"><i class="ti ti-timeline"></i> Experience</div>
     <h2 class="section-title aos" style="transition-delay:0.1s">Learning <span class="grad">Journey</span></h2>
-    <p class="section-sub aos" style="transition-delay:0.2s">From enterprise network engineering to dedicated API penetration testing — here's the path so far.</p>
+    <p class="section-sub aos" style="transition-delay:0.2s">From enterprise network engineering to VAPT — here's the path so far.</p>
     <div class="timeline">
       <div class="tl-item aos">
         <div class="tl-dot active"></div>
@@ -793,11 +844,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
         <div class="tl-dot"></div>
         <div class="tl-date">Apr 2024 — Sep 2024</div>
         <div class="tl-card"><h4>Cybersecurity Associate (Intern) — Taxaide Technologies</h4><p>Penetration testing on web applications and APIs (crAPI, TPay, Capital API, HackTheBox labs) — enumerating endpoints and exploiting authorization and business-logic flaws. Designed and delivered a company-wide cybersecurity awareness training programme.</p></div>
-      </div>
-      <div class="tl-item aos" style="transition-delay:0.4s">
-        <div class="tl-dot"></div>
-        <div class="tl-date">Goal</div>
-        <div class="tl-card" style="border-color:rgba(37,99,235,0.3);background:rgba(37,99,235,0.05)"><h4>Remote API/Web Pentesting Role</h4><p>Land an international API security or penetration testing role, achieve OSCP certification, and build a structured pathway for African talent to break into cybersecurity careers.</p></div>
       </div>
     </div>
   </div>
@@ -873,39 +919,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
 
 <div class="section-divider"></div>
 
-<!-- TESTIMONIALS -->
-<section class="section" id="testimonials">
-  <div class="section-inner">
-    <div class="section-tag aos"><i class="ti ti-quote"></i> Testimonials</div>
-    <h2 class="section-title aos" style="transition-delay:0.1s">What People <span class="grad">Say</span></h2>
-    <div class="testimonials-wrap aos" style="transition-delay:0.2s">
-      <div class="testimonials-track" id="testiTrack">
-        <div class="testimonial-card">
-          <div class="testi-quote">"</div>
-          <p class="testi-text">David's API security assessment was thorough and professional. He identified three critical authentication vulnerabilities in our REST API that our internal team had completely missed. The report was clear and developer-friendly.</p>
-          <div class="testi-author"><div class="testi-avatar">JI</div><div><div class="testi-name">Julius Iroka</div><div class="testi-role">Technical Lead — Bayobab Networks</div></div></div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testi-quote">"</div>
-          <p class="testi-text">The JWT testing David performed uncovered an algorithm confusion vulnerability that had been in production for months. His technical depth and written documentation were both impressive. Highly recommend.</p>
-          <div class="testi-author"><div class="testi-avatar">AO</div><div><div class="testi-name">Adewale O.</div><div class="testi-role">Senior Engineer — Treten Networks</div></div></div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testi-quote">"</div>
-          <p class="testi-text">What sets David apart is that he explains vulnerabilities in a way developers actually understand. No jargon, clear reproduction steps, and practical fixes. Our team learned a lot from the remediation guide alone.</p>
-          <div class="testi-author"><div class="testi-avatar">?</div><div><div class="testi-name">Your Next Client</div><div class="testi-role">Placeholder — Add real testimonials</div></div></div>
-        </div>
-      </div>
-      <div class="testi-controls">
-        <button class="testi-btn" onclick="slideTestimonials(-1)"><i class="ti ti-chevron-left"></i></button>
-        <button class="testi-btn" onclick="slideTestimonials(1)"><i class="ti ti-chevron-right"></i></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"></div>
-
 <!-- CONTACT -->
 <section class="section" id="contact">
   <div class="section-inner">
@@ -914,7 +927,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
     <div class="contact-grid">
       <div class="contact-info aos-left">
         <h3>Ready to find what attackers will find first?</h3>
-        <p>I'm available for API penetration testing engagements, security assessments, freelance projects, and collaborations.</p>
+        <p>I'm available for penetration testing engagements, security assessments, freelance projects, and collaborations.</p>
         <div class="contact-links">
           <a class="contact-link" href="mailto:dbanjo982@gmail.com">
             <i class="ti ti-mail"></i>
@@ -953,17 +966,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
             <label>What do you need?</label>
             <select name="service">
               <option value="">Select a service...</option>
+              <option>Web Application Penetration Testing</option>
               <option>API Penetration Testing</option>
-              <option>OWASP API Security Assessment</option>
-              <option>JWT Security Testing</option>
-              <option>API Documentation Review</option>
+              <option>Internal Network / Infrastructure VAPT</option>
+              <option>AI-Built App Security Assessment</option>
               <option>Business Logic Testing</option>
               <option>Other</option>
             </select>
           </div>
           <div class="form-group">
             <label>Message</label>
-            <textarea name="message" required placeholder="Tell me about your API stack, your applications, what you're concerned about, or what you'd like assessed..."></textarea>
+            <textarea name="message" required placeholder="Tell me about your applications, infrastructure, what you're concerned about, or what you'd like assessed..."></textarea>
           </div>
           <button type="submit" class="form-submit"><i class="ti ti-send"></i> Send Message</button>
           <p id="formStatus" style="font-size:12px;color:var(--muted);margin-top:4px;min-height:16px;"></p>
@@ -979,7 +992,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
     <div class="footer-top">
       <div class="footer-brand">
         <div class="nav-logo"><i class="ti ti-shield-lock"></i> David<span style="background:var(--grad-blue);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Banjo</span>.sec</div>
-        <p>Penetration tester helping organizations secure web applications and modern APIs by finding vulnerabilities before attackers do.</p>
+        <p>Penetration tester helping organizations secure web applications, APIs, and infrastructure by finding vulnerabilities before attackers do.</p>
         <div class="footer-socials">
           <a class="footer-social" href="https://linkedin.com/in/that-davidb" target="_blank"><i class="ti ti-brand-linkedin"></i></a>
           <a class="footer-social" href="https://github.com/developer-Banj" target="_blank"><i class="ti ti-brand-github"></i></a>
@@ -1002,8 +1015,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
       </div>
       <div class="footer-col">
         <h5>Resources</h5>
+        <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank">OWASP Testing Guide</a>
         <a href="https://owasp.org/API-Security/" target="_blank">OWASP API Top 10</a>
-        <a href="https://portswigger.net/web-security/jwt" target="_blank">PortSwigger JWT Labs</a>
         <a href="https://medium.com/@dbanjo982" target="_blank">My Medium Blog</a>
         <a href="#" onclick="openResumeModal(event)">Download Resume</a>
         <a href="#contact">Book Assessment</a>
@@ -1011,7 +1024,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
     </div>
     <div class="footer-bottom">
       <p>© 2026 David Banjo · Penetration Tester · Lagos, Nigeria</p>
-      <p class="mono">GET /api/security → 200 OK · All vulnerabilities documented</p>
+      <p class="mono">VAPT Complete → All vulnerabilities documented</p>
     </div>
   </div>
 </footer>
@@ -1036,7 +1049,7 @@ function initParticles(){
 }
 initParticles();
 
-const API_STRINGS=['GET /api/users','POST /auth/token','JWT eyJ...','{"status":200}','Authorization: Bearer','BOLA /api/user/2','OAuth 2.0','OWASP API #1'];
+const API_STRINGS=['GET /api/users','POST /auth/token','JWT eyJ...','{"status":200}','Authorization: Bearer','BOLA /api/user/2','nmap -sV target','OWASP API #1'];
 let floatTimers=[];
 function spawnFloating(){
   const el=document.createElement('div');
@@ -1083,6 +1096,17 @@ function drawFrame(){
 }
 drawFrame();
 
+/* ── METHODOLOGY OVERLAYS ── */
+function openMethodOverlay(id){
+  document.getElementById('overlay-'+id).classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeMethodOverlay(){
+  document.querySelectorAll('.method-overlay').forEach(o=>o.classList.remove('active'));
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMethodOverlay();});
+
 /* ── NAV SCROLL ── */
 const nav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{
@@ -1123,7 +1147,7 @@ function closeMobileNav(){
 }
 
 /* ── TYPING ANIMATION ── */
-const words=['OWASP Top 10','Web App Pentesting','API Security Testing','JWT Attacks','Broken Auth','BOLA / BFLA Testing','AI-Built App Security','Business Logic Flaws','Burp Suite','Reconnaissance'];
+const words=['OWASP Top 10','Web App Pentesting','API Security Testing','Network Pentesting','JWT Attacks','Broken Auth','BOLA / BFLA Testing','AI-Built App Security','Business Logic Flaws','Infrastructure VAPT'];
 let wi=0,ci=0,typing=true,pause=0;
 const el=document.getElementById('typingText');
 function typeLoop(){
@@ -1147,19 +1171,6 @@ const obs=new IntersectionObserver(entries=>{
 aosEls.forEach(el=>obs.observe(el));
 
 /* ── METHODOLOGY TOGGLE ── */
-function toggleMethod(step){
-  step.classList.toggle('active');
-}
-
-/* ── TESTIMONIALS SLIDER ── */
-let testiIdx=0;
-const track=document.getElementById('testiTrack');
-function slideTestimonials(dir){
-  const cards=track.querySelectorAll('.testimonial-card');
-  testiIdx=Math.max(0,Math.min(cards.length-1,testiIdx+dir));
-  const cardW=cards[0].offsetWidth+20;
-  track.style.transform=`translateX(-${testiIdx*cardW}px)`;
-}
 
 /* ── PHOTO UPLOAD ── */
 document.getElementById('photoUpload').addEventListener('change',function(e){
