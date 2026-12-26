@@ -114,6 +114,10 @@ button{cursor:pointer;font-family:var(--font);}
 @keyframes jsonFade{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
 .term-cursor{display:inline-block;width:7px;height:15px;background:var(--cyan-l);margin-left:2px;vertical-align:middle;animation:termBlink 1s step-end infinite;}
 @keyframes termBlink{50%{opacity:0;}}
+.terminal-reports{display:flex;flex-direction:column;gap:12px;padding:16px 20px;border-top:1px solid var(--border);}
+.terminal-report-btn{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 16px;background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(0,229,160,0.06));border:2px solid rgba(59,130,246,0.35);border-radius:12px;color:#60a5fa;font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:0.5px;text-decoration:none;transition:all 0.25s ease;cursor:pointer;position:relative;z-index:5;text-transform:uppercase;}
+.terminal-report-btn:hover{background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(0,229,160,0.15));border-color:rgba(59,130,246,0.6);color:#93c5fd;transform:translateY(-2px);box-shadow:0 6px 24px rgba(59,130,246,0.25);}
+.terminal-report-btn i{font-size:22px;}
 .terminal-footer{padding:10px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);}
 .term-live{display:flex;align-items:center;gap:6px;}
 .term-live-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:termPulse 1.6s ease-in-out infinite;}
@@ -422,6 +426,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3r
           <span class="terminal-title">root@target-api: ~</span>
         </div>
         <div class="terminal-body" id="termBody"></div>
+        <div class="terminal-reports">
+          <a href="internal-vapt.html" class="terminal-report-btn"><i class="ti ti-file-text"></i> Sample Pentest Report 1</a>
+          <a href="crapi-writeup.html" class="terminal-report-btn"><i class="ti ti-file-text"></i> Sample Pentest Report 2</a>
+        </div>
         <div class="terminal-footer">
           <span class="term-live"><span class="term-live-dot"></span> LIVE SCAN</span>
           <span id="termClock">00:00:12</span>
